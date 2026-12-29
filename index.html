@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Magic English Academy</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;padding:24px 18px 50px;
+ background:radial-gradient(circle at top,#44316b,#171124 65%);
+ color:white;font-family:Arial,sans-serif;
+}
+header{text-align:center;padding:25px 0}
+h1{font-family:Georgia;font-size:32px;color:#f4d58b}
+header p{color:#c7b8df}
+.card{
+ display:flex;align-items:center;gap:15px;
+ padding:18px;margin:17px 0;
+ border:1px solid #b99b60;border-radius:18px;
+ background:linear-gradient(120deg,#49346b,#29203f);
+ box-shadow:0 5px 20px #0005;
+}
+.icon{font-size:35px}
+.info{flex:1}
+.info small{color:#e9c879}
+.info h3{margin:7px 0}
+button{
+ background:#d6ae59;color:#241832;border:0;
+ border-radius:12px;padding:12px 17px;
+ font-weight:bold;font-size:14px;
+}
+#lesson{display:none;text-align:center}
+.word{font-size:38px;color:#e9c879}
+.example{color:#c9bddb;line-height:1.7}
+</style>
+</head>
+<body>
+<header>
+<div style="font-size:35px">🏰 ✨ 🪄</div>
+<h1>Elementary</h1>
+<p>Welcome to Magic English Academy</p>
+<p>⭐ 0 XP | 🔥 1 Day Streak</p>
+</header>
+
+<main id="map">
+<h2>📜 Your Learning Journey</h2>
+
+<div class="card">
+<div class="icon">📖</div>
+<div class="info">
+<small>UNIT 1</small>
+<h3>Everyday Life</h3>
+<p>10 useful words</p>
+</div>
+<button onclick="start()">Start lesson</button>
+</div>
+
+<div class="card">
+<div class="icon">🔒</div>
+<div class="info">
+<small>UNIT 2</small>
+<h3>People & Family</h3>
+<p>Complete Unit 1 first</p>
+</div>
+</div>
+
+<div class="card">
+<div class="icon">🔮</div>
+<div class="info">
+<small>REVISION</small>
+<h3>Magic Review</h3>
+<p>Review your words</p>
+</div>
+</div>
+</main>
+
+<section id="lesson">
+<h2>📚 Unit 1</h2>
+<div class="word" id="word">Improve</div>
+<h3 id="meaning">Yaxshilamoq</h3>
+<p class="example" id="example">
+I want to improve my English.
+</p>
+<button onclick="next()">Next word →</button>
+<button onclick="back()">Back</button>
+</section>
+
+<script>
+const words=[
+["Improve","Yaxshilamoq","I want to improve my English."],
+["Usually","Odatda","I usually study English."],
+["Journey","Sayohat, jarayon","Learning is a journey."],
+["Choose","Tanlamoq","Choose a good book."],
+["Remember","Eslab qolmoq","Remember new words."]
+];
+let n=0;
+function start(){
+ document.getElementById("map").style.display="none";
+ document.getElementById("lesson").style.display="block";
+ show();
+}
+function show(){
+ document.getElementById("word").innerText=words[n][0];
+ document.getElementById("meaning").innerText=words[n][1];
+ document.getElementById("example").innerText=words[n][2];
+}
+function next(){
+ n=(n+1)%words.length;show();
+}
+function back(){
+ document.getElementById("lesson").style.display="none";
+ document.getElementById("map").style.display="block";
+}
+</script>
+</body>
+</html>
